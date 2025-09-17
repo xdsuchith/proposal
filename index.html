@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Question for Archana ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffe5ec, #fff0f5);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 { font-size: 2.5rem; color: #d6336c; margin-bottom: 10px; }
+    p { font-size: 1.2rem; color: #444; }
+    button {
+      background: #d6336c;
+      color: white;
+      padding: 12px 20px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 8px;
+      transition: transform 0.3s;
+    }
+    button:hover { transform: scale(1.1); }
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+      color: #ff477e;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Hey Archana ❤️</h1>
+  <p>I have something very special to ask you...</p>
+  <button onclick="reveal()">Click to See</button>
+
+  <!-- Hidden audio for Enakenna Yaarum Illaye -->
+  <audio id="proposalMusic" preload="auto">
+    <source src="enakenna_yaarum_trimmed.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function reveal() {
+      document.body.innerHTML = `
+        <h1>Archana, 💍 Will You Be Mine Forever? 💖</h1>
+        <p style="font-size:1.3rem">Choose wisely 😉</p>
+        <button onclick="goNext()">YES</button>
+        <button onclick="goNext()">YES</button>
+      `;
+      // Play 3:22-3:30 music
+      const audio = document.getElementById("proposalMusic");
+      audio.currentTime = 0; // because we already trimmed to right part
+      audio.play();
+      setTimeout(() => audio.pause(), 8000);
+      for (let i = 0; i < 30; i++) createHeart();
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+      heart.innerHTML = "❤️";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    function goNext() {
+      window.location.href = "love.html";
+    }
+  </script>
+</body>
+</html>
